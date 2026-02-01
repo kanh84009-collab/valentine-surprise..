@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise</title>
+<style>
+body{
+  background:#ffdde1;
+  font-family:Arial;
+  text-align:center;
+  padding:30px;
+  overflow-x:hidden;
+  position:relative;
+}
+.gift{
+  background:white;
+  margin:15px;
+  padding:15px;
+  border-radius:15px;
+  font-size:22px;
+  cursor:pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display:inline-block;
+}
+.gift:hover{
+  transform: scale(1.1);
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+}
+.letter{
+  display:none;
+  margin-top:30px;
+  font-size:24px;
+  color:#c70039;
+  padding:20px;
+  border-radius:15px;
+  background:white;
+  animation: pop 0.5s ease;
+  opacity:0;
+}
+@keyframes pop{
+  0% {transform: scale(0.5); opacity:0;}
+  100% {transform: scale(1); opacity:1;}
+}
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation: float 3s linear forwards;
+  pointer-events:none;
+}
+@keyframes float{
+  0% {transform: translateY(0) rotate(0deg); opacity:1;}
+  100% {transform: translateY(-400px) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<h1>Choose a Gift for Shanvi 🎁</h1>
+
+<div class="gift" onclick="show('rose')">🌹 Rose</div>
+<div class="gift" onclick="show('chocolate')">🍫 Chocolate</div>
+<div class="gift" onclick="show('teddy')">🧸 Teddy</div>
+<div class="gift" onclick="show('ring')">💍 Ring</div>
+
+<div id="letter" class="letter"></div>
+
+<script>
+function createHearts(){
+  for(let i=0;i<15;i++){
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (20 + Math.random()*30) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+
+function show(gift){
+  let message = "";
+  if(gift === "rose"){
+    message = "Shanvi 🌹, jaise ek rose apni khushboo aur beauty se har kisi ka dil jeet leta hai, waise hi tu meri zindagi ko rangin aur khushiyon se bhar deti hai. Tera pyar meri zindagi ka sabse beautiful gift hai. Tuu meri har subah aur har raat ko special banati hai!";
+  }
+  else if(gift === "chocolate"){
+    message = "Shanvi 🍫, jaise chocolate har bite mein sweetness deta hai, waise hi tu meri zindagi mein har din meetha aur special bana deti hai. Tera pyar aur tera saath mere liye sabse sweetest gift hai. Tuu meri happiness ka asli flavour hai!";
+  }
+  else if(gift === "teddy"){
+    message = "Shanvi 💖, tu meri life ka wo sweetest part hai jise words mein describe karna mushkil hai. Har pal jo tere saath bitata hun, wo mere liye ek gift hai. Tera smile, tera laugh aur tera pyar mujhe har din khushiyon se bhar deta hai. Tuu meri zindagi ka sabse precious teddy hai jo hamesha mera comfort aur joy ban ke rahegi.";
+  }
+  else if(gift === "ring"){
+    message = "Oiiii meriiii chulbuliiii tuu naa sabseeee achiiiii dostt haiiii meriiiiii 💍";
+  }
+
+  let letterDiv = document.getElementById("letter");
+  letterDiv.innerHTML = message;
+  letterDiv.style.display = "block";
+  letterDiv.style.opacity = "1";
+  
+  createHearts();
+}
+</script>
+
+</body>
+</html>
